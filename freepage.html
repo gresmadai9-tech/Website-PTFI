@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri — PT Freeport Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003366',
+                        secondary: '#E30613',
+                        dark: '#1A1A1A',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50">
+    <!-- Header & Navigasi -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="text-2xl font-bold text-primary">
+                    <span class="text-secondary">PT</span> Freeport Indonesia
+                </a>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-secondary">Beranda</a>
+                    <a href="biodata.html" class="text-gray-700 hover:text-secondary">Biodata</a>
+                    <a href="contact_us.html" class="text-gray-700 hover:text-secondary">Hubungi Kami</a>
+                    <a href="posts.html" class="text-gray-700 hover:text-secondary">Postingan</a>
+                    <a href="freepage.html" class="text-primary font-medium">Galeri</a>
+                </nav>
+                <button id="menuBtn" class="md:hidden text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+                <div class="py-3 space-y-2 px-4">
+                    <a href="index.html" class="block py-1 text-gray-700">Beranda</a>
+                    <a href="biodata.html" class="block py-1 text-gray-700">Biodata</a>
+                    <a href="contact_us.html" class="block py-1 text-gray-700">Hubungi Kami</a>
+                    <a href="posts.html" class="block py-1 text-gray-700">Postingan</a>
+                    <a href="freepage.html" class="block py-1 text-primary font-medium">Galeri</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow py-12">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold text-center text-primary mb-4">Galeri & Portofolio</h1>
+            <p class="text-center text-gray-600 mb-12">Kegiatan, pencapaian, dan hal-hal yang menginspirasi</p>
+
+            <!-- Bagian Tentang Saya -->
+            <section class="bg-white rounded-xl shadow-lg p-8 mb-12">
+                <div class="md:flex items-center gap-8">
+                    <div class="md:w-1/4 flex justify-center mb-6 md:mb-0">
+                        <div class="w-40 h-40 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white text-5xl">
+                            <i class="fa fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 text-center md:text-left">
+                        <h2 class="text-2xl font-bold text-primary mb-2">Grace Yulinda Madai</h2>
+                        <p class="text-gray-600 mb-4">Mahasiswa Teknik Informatika — Universitas Advent Indonesia</p>
+                        <p class="text-gray-700 leading-relaxed">
+                            "Saya percaya bahwa teknologi adalah alat untuk membantu banyak orang. Melalui proyek ini, saya belajar bahwa membuat situs web bukan hanya soal kode, tetapi juga bagaimana menyajikan informasi dengan jelas, ramah, dan bermanfaat bagi setiap pengunjung."
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeri Kegiatan -->
+            <section class="mb-16">
+                <h2 class="text-xl font-semibold text-primary mb-8 flex items-center">
+                    <i class="fa fa-picture-o mr-3 text-secondary"></i>Galeri Kegiatan
+                </h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Kartu 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                        <div class="h-48 bg-gradient-to-br from-primary/80 to-primary flex items-center justify-center">
+                            <i class="fa fa-code text-white text-5xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-2">Belajar Pemrograman Web</h3>
+                            <p class="text-gray-600 text-sm">Membangun halaman web pertama saya menggunakan HTML, CSS, dan Tailwind CSS.</p>
+                        </div>
+                    </div>
+                    <!-- Kartu 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                        <div class="h-48 bg-gradient-to-br from-green-600/80 to-green-700 flex items-center justify-center">
+                            <i class="fa fa-book text-white text-5xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-2">Membaca & Belajar</h3>
+                            <p class="text-gray-600 text-sm">Terus menambah wawasan dan pengetahuan di bidang teknologi setiap hari.</p>
+                        </div>
+                    </div>
+                    <!-- Kartu 3 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                        <div class="h-48 bg-gradient-to-br from-blue-600/80 to-blue-700 flex items-center justify-center">
+                            <i class="fa fa-map-marker text-white text-5xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-2">Berawal dari Timika</h3>
+                            <p class="text-gray-600 text-sm">Bangga berasal dari tanah Papua, tempat PT Freeport Indonesia berkontribusi nyata.</p>
+                        </div>
+                    </div>
+                    <!-- Kartu 4 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                        <div class="h-48 bg-gradient-to-br from-purple-600/80 to-purple-700 flex items-center justify-center">
+                            <i class="fa fa-lightbulb-o text-white text-5xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-2">Berpikir Kreatif</h3>
+                            <p class="text-gray-600 text-sm">Selalu mencari solusi kreatif untuk setiap masalah yang dihadapi.</p>
+                        </div>
+                    </div>
+                    <!-- Kartu 5 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                        <div class="h-48 bg-gradient-to-br from-amber-500/80 to-amber-600 flex items-center justify-center">
+                            <i class="fa fa-users text-white text-5xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-2">Bekerja Sama</h3>
+                            <p class="text-gray-600 text-sm">Belajar bahwa keberhasilan yang baik dicapai melalui kerja sama dan saling mendukung.</p>
+                        </div>
+                    </div>
+                    <!-- Kartu 6 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow group">
+                        <div class="h-48 bg-gradient-to-br from-rose-500/80 to-rose-600 flex items-center justify-center">
+                            <i class="fa fa-heart text-white text-5xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-2">Mencintai Proses</h3>
+                            <p class="text-gray-600 text-sm">Menikmati setiap langkah perjalanan belajar, meskipun tidak selalu mudah.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kutipan Inspiratif -->
+            <section class="bg-primary/5 rounded-xl p-8 text-center mb-12">
+                <i class="fa fa-quote-left text-4xl text-primary/30 mb-4"></i>
+                <blockquote class="text-lg md:text-xl text-gray-700 italic max-w-2xl mx-auto mb-4">
+                    "Setiap orang sukses pernah gagal, bedanya mereka tidak pernah menyerah."

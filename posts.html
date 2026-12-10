@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postingan — PT Freeport Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+    <!-- Header & Navigasi -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-900">PT Freeport <span class="text-red-600">Indonesia</span></a>
+            
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex gap-8">
+                <a href="index.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Beranda</a>
+                <a href="biodata.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Biodata</a>
+                <a href="contact_us.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Hubungi Kami</a>
+                <a href="posts.html" class="text-blue-700 font-medium hover:text-blue-900 transition-colors duration-200">Postingan</a>
+                <a href="freepage.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Galeri</a>
+            </nav>
+
+            <!-- Tombol Menu HP -->
+            <button class="md:hidden text-gray-700 text-2xl" id="menuToggle">
+                ☰
+            </button>
+        </div>
+
+        <!-- Menu HP Tersembunyi -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 flex flex-col gap-3">
+                <a href="index.html" class="py-2 hover:text-blue-700">Beranda</a>
+                <a href="biodata.html" class="py-2 hover:text-blue-700">Biodata</a>
+                <a href="contact_us.html" class="py-2 hover:text-blue-700">Hubungi Kami</a>
+                <a href="posts.html" class="py-2 text-blue-700 font-medium">Postingan</a>
+                <a href="freepage.html" class="py-2 hover:text-blue-700">Galeri</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-16">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h1 class="text-3xl md:text-4xl font-bold text-center text-blue-900 mb-4">Data Postingan</h1>
+            <p class="text-gray-600 text-center mb-12">Data diambil dari API eksternal menggunakan Fetch API</p>
+
+            <!-- Tombol Muat Ulang -->
+            <div class="text-center mb-8">
+                <button id="loadBtn" class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors duration-200">
+                    🔄 Muat Data Postingan
+                </button>
+            </div>
+
+            <!-- Pesan Pemuatan -->
+            <div id="loading" class="hidden text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-700 mb-4"></div>
+                <p class="text-gray-600">Sedang mengambil data...</p>
+            </div>
+
+            <!-- Pesan Error -->
+            <div id="error" class="hidden text-center py-12 text-red-600 bg-red-50 rounded-lg p-6">
+                <p class="text-xl font-bold mb-2">⚠️ Gagal Memuat Data</p>
+                <p id="errorText" class="text-red-500"></p>
+                <button id="retryBtn" class="mt-4 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">Coba Lagi</button>
+            </div>
+
+            <!-- Konten Postingan -->
+            <div id="postsContainer" class="space-y-6">
+                <p class="text-center text-gray-500 py-8">Klik tombol di atas untuk memuat data postingan</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 PT Freeport Indonesia — Proyek Pemrograman Web I — Universitas Advent Indonesia</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Fetch API -->
+    <script>
+        // Toggle Menu HP
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Elemen Halaman
+        const postsContainer = document.getElementById('postsContainer');
+        const loading = document.getElementById('loading');
+        const errorDiv = document.getElementById('error');
+        const errorText = document.getElementById('errorText');
+        const loadBtn = document.getElementById('loadBtn');
+        const retryBtn = document.getElementById('retryBtn');
+
+        // Fungsi Tampilkan Muat
+        function tampilMuat() {
+            loading.classList.remove('hidden');
+            errorDiv.classList.add('hidden');
+            postsContainer.innerHTML = '';
+        }
+
+        // Fungsi Tampilkan Error
+        function tampilError(pesan) {
+            loading.classList.add('hidden');
+            errorDiv.classList.remove('hidden');
+            errorText.textContent = pesan;
+        }
+
+        // Fungsi Tampilkan 1 Postingan
+        function tampilPostingan(post) {
+            loading.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+            postsContainer.innerHTML = '';
+
+            const kartu = document.createElement('div');
+            kartu.className = 'bg-white rounded-lg shadow-sm p-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300';
+            
+            kartu.innerHTML = `
+                <div class="flex items-start gap-4">
+                    <span class="bg-blue-100 text-blue-700 text-sm font-bold px-3 py-1 rounded-full">ID: ${post.id}</span>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 capitalize">${post.title}</h3>
+                        <p class="text-gray-600 leading-relaxed">${post.body}</p>
+                    </div>
+                </div>
+            `;
+            
+            postsContainer.appendChild(kartu);
+        }
+
+        // Fungsi Ambil Data
+        async function ambilPostingan() {
+            tampilMuat();
+            
+            try {
+                // ✅ INI YANG DIUBAH — sesuai NIM 2581004 → ID 4
+                const respons = await fetch('https://jsonplaceholder.typicode.com/posts/4');
+                
+                if (!respons.ok) {
+                    throw new Error(`Kesalahan jaringan: ${respons.status}`);
+                }
+                
+                const post = await respons.json();
+                tampilPostingan(post);
+            } catch (kesalahan) {
+                tampilError(kesalahan.message || 'Tidak dapat terhubung ke server');
+            }
+        }
+
+        // Event Listener
+        loadBtn.addEventListener('click', ambilPostingan);
+        retryBtn.addEventListener('click', ambilPostingan);
+    </script>
+
+</body>
+</html>

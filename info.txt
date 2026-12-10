@@ -1,0 +1,14 @@
+Nama: Grace Yulinda Madai
+NIM: 2581004
+
+URL repositori GitHub:
+https://github.com/gresmadai9-tech/Website-PTFI
+
+URL Vercel / Live Domain:
+https://gresmadai9-tech.github.io/Website-PTFI/
+
+URL halaman beranda asli:
+https://www.ptfi.co.id
+
+Domain kustom:
+https://gresmadai9-tech.github.io/Website-PTFI/

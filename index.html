@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda — PT Freeport Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+    <!-- Header & Navigasi -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-900">PT Freeport <span class="text-red-600">Indonesia</span></a>
+            
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex gap-8">
+                <a href="index.html" class="text-blue-700 font-medium hover:text-blue-900 transition-colors duration-200">Beranda</a>
+                <a href="biodata.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Biodata</a>
+                <a href="contact_us.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Hubungi Kami</a>
+                <a href="posts.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Postingan</a>
+                <a href="freepage.html" class="text-gray-700 hover:text-blue-700 transition-colors duration-200">Galeri</a>
+            </nav>
+
+            <!-- Tombol Menu HP -->
+            <button class="md:hidden text-gray-700 text-2xl" id="menuToggle">
+                ☰
+            </button>
+        </div>
+
+        <!-- Menu HP Tersembunyi -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 flex flex-col gap-3">
+                <a href="index.html" class="py-2 text-blue-700 font-medium">Beranda</a>
+                <a href="biodata.html" class="py-2 hover:text-blue-700">Biodata</a>
+                <a href="contact_us.html" class="py-2 hover:text-blue-700">Hubungi Kami</a>
+                <a href="posts.html" class="py-2 hover:text-blue-700">Postingan</a>
+                <a href="freepage.html" class="py-2 hover:text-blue-700">Galeri</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bagian Hero -->
+        <section class="bg-blue-900 text-white py-20 md:py-32">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">Bersama Membangun Tanah Papua</h1>
+                <p class="text-lg md:text-xl text-blue-100 mb-8 max-w-2xl">
+                    Komitmen menjaga lingkungan secara berkelanjutan. Memberikan manfaat bagi bangsa dan masyarakat.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="biodata.html" class="bg-red-600 hover:bg-red-700 px-8 py-3 rounded font-bold transition-all duration-200 hover:shadow-lg">Tentang Saya</a>
+                    <a href="contact_us.html" class="border border-white hover:bg-white hover:text-blue-900 px-8 py-3 rounded transition-all duration-200">Hubungi Kami</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jelajahi Situs -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-blue-900 mb-12">Jelajahi Situs</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Kartu Biodata -->
+                    <a href="biodata.html" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center">
+                        <div class="text-3xl text-blue-600 mb-3">👤</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Biodata</h3>
+                        <p class="text-gray-500 text-sm">Informasi pribadi</p>
+                    </a>
+
+                    <!-- Kartu Pendaftaran -->
+                    <a href="contact_us.html" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center">
+                        <div class="text-3xl text-red-600 mb-3">📝</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Pendaftaran</h3>
+                        <p class="text-gray-500 text-sm">Formulir mahasiswa</p>
+                    </a>
+
+                    <!-- Kartu Data Postingan -->
+                    <a href="posts.html" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center">
+                        <div class="text-3xl text-green-600 mb-3">📄</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Data Postingan</h3>
+                        <p class="text-gray-500 text-sm">Dari API eksternal</p>
+                    </a>
+
+                    <!-- Kartu Galeri -->
+                    <a href="freepage.html" class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center">
+                        <div class="text-3xl text-purple-600 mb-3">🖼️</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Galeri</h3>
+                        <p class="text-gray-500 text-sm">Kegiatan & portofolio</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Proyek Ini -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-4">Tentang Proyek Ini</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                    Situs ini dibuat sebagai Tugas Akhir mata kuliah Pemrograman Web I.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://fti.unai.edu" target="_blank" class="bg-blue-900 text-white px-6 py-3 rounded hover:bg-blue-800 transition-colors duration-200 inline-flex items-center justify-center gap-2">
+                        FTI UNAI ↗
+                    </a>
+                    <a href="https://unai.edu" target="_blank" class="border border-blue-900 text-blue-900 px-6 py-3 rounded hover:bg-blue-900 hover:text-white transition-colors duration-200 inline-flex items-center justify-center gap-2">
+                        Situs UNAI ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 PT Freeport Indonesia — Proyek Pemrograman Web I — Universitas Advent Indonesia</p>
+        </div>
+    </footer>
+
+    <!-- Script untuk Menu HP -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
